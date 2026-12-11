@@ -1,1 +1,329 @@
-var a0_0x2b5a=['203017IwhbHe','\x20div.scree','container\x20','sent','20419qpbUKM','filter','game','ript\x20creat','log','215087AFAosG','v\x20>\x20div\x20>\x20','130798QMhRKq','ioner-comp','pop','%c\x20\x0a\x20\x20\x20\x20Sc','anski#5119','transition','throw','length','retreive\x20q','$store','roomHash','$$state','error','push','\x20\x20\x20\x20\x20\x20','ting\x20type\x20','then','_data','playerId','Could\x20not\x20','t\x20>\x20div\x20>\x20','join','40135CaSIUe','prototype','t-componen','20%','!\x20\x0a\x20\x20\x20\x20htt','n:\x20','questions','function','ed\x20by\x20gbar','_id','>\x20div\x20>\x20di','1aRQNjV','label','Fail\x20detec','apply','structure','iterator','Unable\x20to\x20','value','text','is\x20already','244114IvDobX','isArray','forEach','return','body\x20>\x20div','ame\x20>\x20div.','call','div\x20>\x20div\x20','18CloWKt','retreive\x20r','roomCode','tor','of\x20questio','children','quizId','er.transit','querySelec','b.com/gbar','https://qu','-container','242025opvcso','_vm','ist\x20elemen','>\x20div','answer','trys','__vue__','1PoSfiV','data','game/','n.screen-g','style','currentId','opacity','ops','uestions\x20l','some','map','optionData','questionID','oot\x20object','next','done','\x20>\x20div.roo','slice'];var a0_0x1eca=function(_0x4755e1,_0x50e65e){_0x4755e1=_0x4755e1-0x167;var _0x2b5a11=a0_0x2b5a[_0x4755e1];return _0x2b5a11;};(function(_0x259e78,_0x584f94){var _0x39ef4e=a0_0x1eca;while(!![]){try{var _0x37534f=-parseInt(_0x39ef4e(0x186))+-parseInt(_0x39ef4e(0x19a))+-parseInt(_0x39ef4e(0x171))+-parseInt(_0x39ef4e(0x1be))*parseInt(_0x39ef4e(0x17c))+parseInt(_0x39ef4e(0x1b3))+parseInt(_0x39ef4e(0x1bc))*parseInt(_0x39ef4e(0x1a1))+parseInt(_0x39ef4e(0x18e))*parseInt(_0x39ef4e(0x1b7));if(_0x37534f===_0x584f94)break;else _0x259e78['push'](_0x259e78['shift']());}catch(_0x1f2779){_0x259e78['push'](_0x259e78['shift']());}}}(a0_0x2b5a,0x1f63e),(()=>{'use strict';var _0x236be8,_0x280a10,_0x3f2148=function(_0x2b2334){var _0x1325f8=a0_0x1eca;_0x2b2334[_0x1325f8(0x1a5)][_0x1325f8(0x1a7)]=_0x1325f8(0x174);},_0x2998b2=function(_0x8d2c96){var _0x343cbf=a0_0x1eca,_0x3bac62=function(){var _0xbf60c4=a0_0x1eca,_0x51e16c=document['querySelec'+_0xbf60c4(0x191)](_0xbf60c4(0x18a)+_0xbf60c4(0x1b1)+_0xbf60c4(0x173)+_0xbf60c4(0x16f)+'div\x20>\x20div\x20'+'>\x20div.page'+_0xbf60c4(0x199)+'.in-quiz\x20>'+_0xbf60c4(0x1b4)+_0xbf60c4(0x1a4)+_0xbf60c4(0x18b)+_0xbf60c4(0x1c3)+_0xbf60c4(0x195)+_0xbf60c4(0x1bf)+'onent\x20>\x20di'+_0xbf60c4(0x1bd)+_0xbf60c4(0x18d)+_0xbf60c4(0x17b)+'v.options-'+_0xbf60c4(0x1b5)+_0xbf60c4(0x19d));if(!_0x51e16c)throw new Error(_0xbf60c4(0x182)+_0xbf60c4(0x1c6)+_0xbf60c4(0x1a9)+_0xbf60c4(0x19c)+'t');return _0x51e16c;}(),_0x49522f=Array[_0x343cbf(0x172)][_0x343cbf(0x1b2)][_0x343cbf(0x18c)](_0x3bac62[_0x343cbf(0x193)]);if(Array['isArray'](_0x8d2c96[_0x343cbf(0x180)][_0x343cbf(0x19e)])&&_0x8d2c96[_0x343cbf(0x180)][_0x343cbf(0x19e)][_0x343cbf(0x1c5)]<0x1&&_0x8d2c96[_0x343cbf(0x180)]['options']){var _0x1b945d=_0x8d2c96['structure']['options'][_0x343cbf(0x1ab)](function(_0x2d9a38){var _0x299938=_0x343cbf;return _0x2d9a38[_0x299938(0x184)];})[_0x343cbf(0x170)]('\x20or\x20');alert(_0x1b945d);}else _0x49522f[_0x343cbf(0x1b8)](function(_0x1ee918){var _0x4ab588=_0x343cbf;return Array[_0x4ab588(0x187)](_0x8d2c96[_0x4ab588(0x180)][_0x4ab588(0x19e)])&&_0x8d2c96[_0x4ab588(0x180)][_0x4ab588(0x19e)][_0x4ab588(0x1c5)]>0x0?!_0x8d2c96[_0x4ab588(0x180)][_0x4ab588(0x19e)][_0x4ab588(0x1aa)](function(_0x206e3f){var _0x2fdc6e=_0x4ab588;return _0x1ee918[_0x2fdc6e(0x1a0)]['optionData']['actualInde'+'x']===_0x206e3f;}):'number'==typeof _0x8d2c96[_0x4ab588(0x180)][_0x4ab588(0x19e)]?_0x1ee918[_0x4ab588(0x1a0)][_0x4ab588(0x1ac)]['actualInde'+'x']!==_0x8d2c96[_0x4ab588(0x180)][_0x4ab588(0x19e)]:void console[_0x4ab588(0x167)](_0x4ab588(0x17e)+_0x4ab588(0x16a)+_0x4ab588(0x192)+_0x4ab588(0x176),_0x8d2c96);})[_0x343cbf(0x188)](_0x3f2148);},_0x3f1a33=function(){var _0x67baa2=a0_0x1eca,_0xce9bcf=document[_0x67baa2(0x196)+_0x67baa2(0x191)](_0x67baa2(0x18a));if(!_0xce9bcf)throw new Error('Could\x20not\x20'+'retreive\x20r'+_0x67baa2(0x1ae));return _0xce9bcf['__vue__'][_0x67baa2(0x1c7)]['_vm'][_0x67baa2(0x16c)][_0x67baa2(0x1c9)][_0x67baa2(0x1b9)][_0x67baa2(0x1a2)][_0x67baa2(0x1c8)];};_0x280a10=function(){var _0x5777ca,_0x49ad83;return function(_0x23e952,_0x3a5dae){var _0x4ef940=a0_0x1eca,_0x280f38,_0xd8374f,_0x195b75,_0x346c0c,_0x1c1236={'label':0x0,'sent':function(){if(0x1&_0x195b75[0x0])throw _0x195b75[0x1];return _0x195b75[0x1];},'trys':[],'ops':[]};return _0x346c0c={'next':_0x326379(0x0),'throw':_0x326379(0x1),'return':_0x326379(0x2)},_0x4ef940(0x178)==typeof Symbol&&(_0x346c0c[Symbol[_0x4ef940(0x181)]]=function(){return this;}),_0x346c0c;function _0x326379(_0x2c9528){return function(_0xe313e0){return function(_0x5214b7){var _0x58dae3=a0_0x1eca;if(_0x280f38)throw new TypeError('Generator\x20'+_0x58dae3(0x185)+'\x20executing'+'.');for(;_0x1c1236;)try{if(_0x280f38=0x1,_0xd8374f&&(_0x195b75=0x2&_0x5214b7[0x0]?_0xd8374f[_0x58dae3(0x189)]:_0x5214b7[0x0]?_0xd8374f[_0x58dae3(0x1c4)]||((_0x195b75=_0xd8374f[_0x58dae3(0x189)])&&_0x195b75[_0x58dae3(0x18c)](_0xd8374f),0x0):_0xd8374f[_0x58dae3(0x1af)])&&!(_0x195b75=_0x195b75[_0x58dae3(0x18c)](_0xd8374f,_0x5214b7[0x1]))[_0x58dae3(0x1b0)])return _0x195b75;switch(_0xd8374f=0x0,_0x195b75&&(_0x5214b7=[0x2&_0x5214b7[0x0],_0x195b75['value']]),_0x5214b7[0x0]){case 0x0:case 0x1:_0x195b75=_0x5214b7;break;case 0x4:return _0x1c1236[_0x58dae3(0x17d)]++,{'value':_0x5214b7[0x1],'done':!0x1};case 0x5:_0x1c1236[_0x58dae3(0x17d)]++,_0xd8374f=_0x5214b7[0x1],_0x5214b7=[0x0];continue;case 0x7:_0x5214b7=_0x1c1236['ops'][_0x58dae3(0x1c0)](),_0x1c1236[_0x58dae3(0x19f)][_0x58dae3(0x1c0)]();continue;default:if(!((_0x195b75=(_0x195b75=_0x1c1236['trys'])[_0x58dae3(0x1c5)]>0x0&&_0x195b75[_0x195b75[_0x58dae3(0x1c5)]-0x1])||0x6!==_0x5214b7[0x0]&&0x2!==_0x5214b7[0x0])){_0x1c1236=0x0;continue;}if(0x3===_0x5214b7[0x0]&&(!_0x195b75||_0x5214b7[0x1]>_0x195b75[0x0]&&_0x5214b7[0x1]<_0x195b75[0x3])){_0x1c1236[_0x58dae3(0x17d)]=_0x5214b7[0x1];break;}if(0x6===_0x5214b7[0x0]&&_0x1c1236[_0x58dae3(0x17d)]<_0x195b75[0x1]){_0x1c1236['label']=_0x195b75[0x1],_0x195b75=_0x5214b7;break;}if(_0x195b75&&_0x1c1236['label']<_0x195b75[0x2]){_0x1c1236[_0x58dae3(0x17d)]=_0x195b75[0x2],_0x1c1236[_0x58dae3(0x1a8)][_0x58dae3(0x168)](_0x5214b7);break;}_0x195b75[0x2]&&_0x1c1236[_0x58dae3(0x1a8)][_0x58dae3(0x1c0)](),_0x1c1236[_0x58dae3(0x19f)]['pop']();continue;}_0x5214b7=_0x3a5dae['call'](_0x23e952,_0x1c1236);}catch(_0x37d2c5){_0x5214b7=[0x6,_0x37d2c5],_0xd8374f=0x0;}finally{_0x280f38=_0x195b75=0x0;}if(0x5&_0x5214b7[0x0])throw _0x5214b7[0x1];return{'value':_0x5214b7[0x0]?_0x5214b7[0x1]:void 0x0,'done':!0x0};}([_0x2c9528,_0xe313e0]);};}}(this,function(_0x5b6577){var _0x51cf33=a0_0x1eca;switch(_0x5b6577[_0x51cf33(0x17d)]){case 0x0:return console[_0x51cf33(0x1bb)](_0x51cf33(0x1c1)+_0x51cf33(0x1ba)+_0x51cf33(0x179)+_0x51cf33(0x1c2)+_0x51cf33(0x175)+'ps://githu'+_0x51cf33(0x197)+'anski/quiz'+'izz-cheat\x0a'+_0x51cf33(0x169),'color:\x20red'+';'),[0x4,fetch(_0x51cf33(0x198)+'izizz.com/'+'_api/main/'+_0x51cf33(0x1a3)+_0x3f1a33())];case 0x1:return[0x4,_0x5b6577[_0x51cf33(0x1b6)]()['json']()];case 0x2:return _0x5777ca=_0x5b6577[_0x51cf33(0x1b6)](),_0x49ad83=void 0x0,setInterval(function(){var _0x2b1972=_0x51cf33,_0x1d6423=function(){var _0x521fa2=a0_0x1eca,_0x440300=document[_0x521fa2(0x196)+_0x521fa2(0x191)](_0x521fa2(0x18a));if(!_0x440300)throw new Error(_0x521fa2(0x16e)+_0x521fa2(0x18f)+_0x521fa2(0x1ae));var _0x218976=_0x440300[_0x521fa2(0x1a0)];return{'roomHash':_0x218976[_0x521fa2(0x1c7)][_0x521fa2(0x19b)]['_data'][_0x521fa2(0x1c9)][_0x521fa2(0x1b9)]['data'][_0x521fa2(0x1c8)],'playerId':_0x218976['$store'][_0x521fa2(0x19b)]['_data'][_0x521fa2(0x1c9)][_0x521fa2(0x1b9)]['player'][_0x521fa2(0x16d)],'quizID':_0x218976[_0x521fa2(0x1c7)]['_vm'][_0x521fa2(0x16c)][_0x521fa2(0x1c9)][_0x521fa2(0x1b9)][_0x521fa2(0x1a2)][_0x521fa2(0x194)],'roomCode':_0x218976[_0x521fa2(0x1c7)][_0x521fa2(0x19b)][_0x521fa2(0x16c)][_0x521fa2(0x1c9)]['game'][_0x521fa2(0x1a2)][_0x521fa2(0x190)],'questionID':_0x218976[_0x521fa2(0x1c7)][_0x521fa2(0x19b)]['_data'][_0x521fa2(0x1c9)]['game']['questions'][_0x521fa2(0x1a6)]};}();if(_0x1d6423[_0x2b1972(0x1ad)]!==_0x49ad83)for(var _0x1b2e6d=0x0,_0x5a01b2=_0x5777ca[_0x2b1972(0x1a2)][_0x2b1972(0x177)];_0x1b2e6d<_0x5a01b2['length'];_0x1b2e6d++){var _0x24ae0=_0x5a01b2[_0x1b2e6d];_0x1d6423[_0x2b1972(0x1ad)]===_0x24ae0[_0x2b1972(0x17a)]&&(console['log']({'q':_0x24ae0}),_0x2998b2(_0x24ae0),_0x49ad83=_0x1d6423[_0x2b1972(0x1ad)]);}},0x1f4),[0x2];}});},new((_0x236be8=void 0x0)||(_0x236be8=Promise))(function(_0x11bebd,_0x1a3dd6){var _0xdf2166=a0_0x1eca;function _0x181172(_0x2497b2){try{_0x16311f(_0x280a10['next'](_0x2497b2));}catch(_0xcb5a54){_0x1a3dd6(_0xcb5a54);}}function _0x31d480(_0x4cc1c6){var _0x21450c=a0_0x1eca;try{_0x16311f(_0x280a10[_0x21450c(0x1c4)](_0x4cc1c6));}catch(_0x162e0b){_0x1a3dd6(_0x162e0b);}}function _0x16311f(_0xd08238){var _0x1aa59c=a0_0x1eca,_0x53019c;_0xd08238[_0x1aa59c(0x1b0)]?_0x11bebd(_0xd08238[_0x1aa59c(0x183)]):(_0x53019c=_0xd08238['value'],_0x53019c instanceof _0x236be8?_0x53019c:new _0x236be8(function(_0x472fcd){_0x472fcd(_0x53019c);}))[_0x1aa59c(0x16b)](_0x181172,_0x31d480);}_0x16311f((_0x280a10=_0x280a10[_0xdf2166(0x17f)](void 0x0,[]))[_0xdf2166(0x1af)]());});})());
+/*! Quizizz-cheat 2.0.0 | gbaranski and contributors | GPL-3.0-or-later | See LICENSE */
+"use strict";
+(() => {
+  // src/core.ts
+  var ID = /^[a-f\d]{24}$/i;
+  var isSupportedHost = (host) => /^(?:[a-z\d-]+\.)*(?:quizizz|wayground)\.com$/i.test(host);
+  function extractQuizId(input) {
+    const value = input.trim();
+    if (ID.test(value)) return value.toLowerCase();
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:" || !isSupportedHost(url.hostname)) return;
+      const candidate = url.pathname.match(/\/(?:quiz|quizzes)\/([a-f\d]{24})(?:\/|$)/i)?.[1] ?? url.searchParams.get("quizId");
+      if (candidate && ID.test(candidate)) return candidate.toLowerCase();
+    } catch {
+    }
+  }
+  function record(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value) ? value : void 0;
+  }
+  function extractQuestions(payload) {
+    const root = record(payload);
+    if (!root || root.success === false) return [];
+    const data = record(root.data) ?? root;
+    const quiz = record(data.quiz);
+    const candidates = [
+      record(quiz?.info)?.questions,
+      quiz?.questions,
+      data.questions,
+      record(data.info)?.questions,
+      root.questions
+    ];
+    const list = candidates.find(Array.isArray);
+    if (!Array.isArray(list)) return [];
+    return list.filter((q) => {
+      const value = record(q);
+      if (typeof value?._id !== "string") return false;
+      const structure = record(value.structure);
+      if (!structure || value.type !== void 0 && typeof value.type !== "string" || structure.kind !== void 0 && typeof structure.kind !== "string") return false;
+      const isContent = (content) => {
+        const item = record(content);
+        return !!item && (item.text === void 0 || typeof item.text === "string") && (item.media === void 0 || Array.isArray(item.media) && item.media.every((media) => {
+          const entry = record(media);
+          return !!entry && (entry.url === void 0 || typeof entry.url === "string") && (entry.src === void 0 || typeof entry.src === "string");
+        }));
+      };
+      return (structure.query === void 0 || isContent(structure.query)) && (structure.options === void 0 || Array.isArray(structure.options) && structure.options.every(isContent));
+    });
+  }
+  function answerIndices(question) {
+    const { options, answer, settings } = question.structure;
+    const kind = (question.type ?? question.structure.kind ?? "MCQ").toUpperCase();
+    if (!Array.isArray(options) || !options.length || settings?.hasCorrectAnswer === false || !["MCQ", "MSQ"].includes(kind)) return [];
+    const raw = Array.isArray(answer) ? answer : [answer];
+    if (!raw.length) return [];
+    const indices = raw.map((value) => {
+      if (typeof value === "number" && Number.isInteger(value)) return value;
+      if (typeof value === "string") {
+        const index = options.findIndex((option) => option._id === value || option.id === value);
+        if (index >= 0) return index;
+        if (/^(?:0|[1-9]\d*)$/.test(value)) return Number(value);
+      }
+      return -1;
+    });
+    if (indices.some((index) => index < 0 || index >= options.length)) return [];
+    return [...new Set(indices)];
+  }
+  function normalize(value) {
+    return value.normalize("NFKC").replace(/[\s\u200b-\u200d\ufeff]+/g, " ").trim().toLowerCase();
+  }
+  function contentText(content, doc) {
+    const template = doc.createElement("template");
+    template.innerHTML = content.text ?? "";
+    return normalize(template.content.textContent ?? "");
+  }
+  function mediaKeys(content) {
+    return (content.media ?? []).flatMap((media) => {
+      const url = media.url ?? media.src;
+      if (!url) return [];
+      try {
+        const parsed = new URL(url);
+        return [parsed.origin + parsed.pathname];
+      } catch {
+        return [url];
+      }
+    });
+  }
+  function optionMatches(element, option, doc) {
+    const textElement = element.querySelector('[data-testid="read-aloud-container"]');
+    const text = normalize((textElement ?? element).textContent ?? "");
+    const expected = contentText(option, doc);
+    if (expected && text === expected) return true;
+    const urls = Array.from(element.querySelectorAll("img")).flatMap((img) => {
+      try {
+        const url = new URL(img.src);
+        return [url.origin + url.pathname];
+      } catch {
+        return [];
+      }
+    });
+    return !expected && mediaKeys(option).some((key) => urls.includes(key));
+  }
+  function currentQuestion(doc, questions) {
+    const query = doc.querySelector('[data-testid="question-container-text"]') ?? doc.querySelector(".question-text");
+    if (!query) return;
+    const text = normalize(query.textContent ?? "");
+    if (!text) return;
+    const matches = questions.filter((q) => q.structure.query && contentText(q.structure.query, doc) === text);
+    if (matches.length === 1) return matches[0];
+    const options = optionElements(doc);
+    const exact = matches.filter((q) => q.structure.options?.length === options.length && q.structure.options.every((option) => options.some((el) => optionMatches(el, option, doc))));
+    if (exact.length === 1) return exact[0];
+  }
+  function optionElements(doc) {
+    const modern = doc.querySelectorAll(
+      '[role="radiogroup"] [role="radio"], [role="group"] [role="checkbox"], .options-container [role="checkbox"]'
+    );
+    if (modern.length) return Array.from(modern);
+    return Array.from(doc.querySelectorAll(
+      ".options-container .option, .options-container [data-option-id]"
+    ));
+  }
+  function matchingOptions(doc, question) {
+    const indices = answerIndices(question);
+    const options = question.structure.options ?? [];
+    const elements = optionElements(doc);
+    if (!indices.length || !elements.length) return [];
+    const correct = [];
+    for (const index of indices) {
+      const option = options[index];
+      const byId = elements.filter((el) => {
+        const id = el.getAttribute("data-option-id");
+        return id !== null && (id === option._id || id === option.id);
+      });
+      const matches = byId.length ? byId : elements.filter((el) => optionMatches(el, option, doc));
+      if (matches.length !== 1) return [];
+      const sameContent = options.filter((other) => contentText(other, doc) === contentText(option, doc) && JSON.stringify(mediaKeys(other)) === JSON.stringify(mediaKeys(option)));
+      if (sameContent.length > 1 && byId.length !== 1) return [];
+      correct.push(matches[0]);
+    }
+    return [...new Set(correct)];
+  }
+  async function fetchQuestions(quizId, origin, fetcher, signal) {
+    if (!ID.test(quizId)) throw new Error("ID de cuestionario inv\xE1lido.");
+    const url = new URL(origin);
+    if (url.protocol !== "https:" || !isSupportedHost(url.hostname))
+      throw new Error("Abre el script en Quizizz o Wayground.");
+    const response = await fetcher(`${url.origin}/_api/main/quiz/${quizId}`, {
+      credentials: "same-origin",
+      signal,
+      headers: { Accept: "application/json" }
+    });
+    if (!response.ok) {
+      if ([401, 403].includes(response.status))
+        throw new Error("El cuestionario requiere permiso o iniciar sesi\xF3n; no se puede leer.");
+      if (response.status === 404) throw new Error("Cuestionario no encontrado.");
+      if (response.status === 429) throw new Error("Demasiadas solicitudes. Espera antes de reintentar.");
+      throw new Error(`La API devolvi\xF3 HTTP ${response.status}.`);
+    }
+    let payload;
+    try {
+      payload = await response.json();
+    } catch {
+      throw new Error("La API no devolvi\xF3 JSON v\xE1lido.");
+    }
+    const questions = extractQuestions(payload);
+    if (!questions.length) throw new Error("La API no proporcion\xF3 preguntas accesibles.");
+    if (!questions.some((q) => answerIndices(q).length))
+      throw new Error("Este cuestionario no expone respuestas MCQ/MSQ compatibles.");
+    return questions;
+  }
+
+  // src/index.ts
+  function start(win = window) {
+    win.quizizzCheat?.stop();
+    const doc = win.document;
+    const host = doc.createElement("div");
+    host.id = "quizizz-cheat-panel";
+    host.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:2147483647;max-width:340px";
+    const shadow = host.attachShadow({ mode: "open" });
+    for (const name of ["keydown", "keyup", "keypress", "click"])
+      host.addEventListener(name, (event) => event.stopPropagation());
+    shadow.innerHTML = `<style>
+    :host{font:13px/1.4 system-ui,sans-serif;color:#f4f5fa;color-scheme:dark}
+    section{background:#171b28;border:1px solid #626b85;border-radius:12px;padding:12px;box-shadow:0 4px 24px #0006}
+    header{display:flex;justify-content:space-between;gap:16px;align-items:center}strong{font-size:14px}
+    p{margin:8px 0}input{box-sizing:border-box;width:100%;padding:8px;background:#242a3b;color:#fff;border:1px solid #69738d;border-radius:6px}
+    button{cursor:pointer;background:#4654bb;color:white;border:0;border-radius:6px;padding:7px 12px;margin-top:8px}
+    #stop{background:transparent;margin:0;font-size:18px;padding:0 4px}small{display:block;margin-top:8px;color:#c3cbdf}
+  </style><section aria-label="Quizizz / Wayground helper">
+    <header><strong>Quizizz / Wayground \xB7 2.0</strong><button id="stop" title="Detener" aria-label="Detener">\xD7</button></header>
+    <p id="status" role="status" aria-live="polite"></p>
+    <form><input aria-label="Enlace o ID del cuestionario" placeholder="Enlace p\xFAblico o ID del cuestionario" autocomplete="off" spellcheck="false" />
+    <button type="submit">Cargar cuestionario</button></form>
+    <small>Preguntas de opci\xF3n \xFAnica y m\xFAltiple de cuestionarios accesibles.</small>
+  </section>`;
+    (doc.body ?? doc.documentElement).append(host);
+    const status = shadow.querySelector("#status");
+    const input = shadow.querySelector("input");
+    const button = shadow.querySelector('button[type="submit"]');
+    const style = doc.createElement("style");
+    style.id = "quizizz-cheat-highlights";
+    style.textContent = '[data-quizizz-cheat-correct="true"]{outline:4px solid #22c55e!important;outline-offset:-4px!important;box-shadow:inset 0 0 0 3px #22c55e!important}';
+    (doc.head ?? doc.documentElement).append(style);
+    let questions = [];
+    let highlights = [];
+    let stopped = false;
+    let pending = false;
+    let request = 0;
+    let activeId = "";
+    let aborter;
+    const setStatus = (text) => {
+      if (status.textContent !== text) status.textContent = text;
+    };
+    const clear = () => {
+      for (const element of highlights) element.removeAttribute("data-quizizz-cheat-correct");
+      highlights = [];
+    };
+    function render() {
+      if (stopped || !questions.length) return;
+      const question = currentQuestion(doc, questions);
+      if (!question) {
+        clear();
+        setStatus("Cuestionario cargado. Esperando una pregunta compatible\u2026");
+        return;
+      }
+      const matches = matchingOptions(doc, question);
+      if (!matches.length) {
+        clear();
+        setStatus(answerIndices(question).length ? "No se pueden identificar las opciones con seguridad en esta pantalla." : "Esta pregunta no proporciona respuestas compatibles.");
+        return;
+      }
+      if (matches.length !== highlights.length || matches.some((el) => !highlights.includes(el))) {
+        clear();
+        highlights = matches;
+      }
+      for (const element of highlights) {
+        if (element.getAttribute("data-quizizz-cheat-correct") !== "true")
+          element.setAttribute("data-quizizz-cheat-correct", "true");
+      }
+      setStatus(`${matches.length} respuesta${matches.length === 1 ? "" : "s"} resaltada${matches.length === 1 ? "" : "s"} en verde.`);
+    }
+    const observer = new win.MutationObserver(() => {
+      if (pending || stopped) return;
+      pending = true;
+      win.queueMicrotask(() => {
+        pending = false;
+        if (!stopped) {
+          discover();
+          render();
+        }
+      });
+    });
+    observer.observe(doc.body ?? doc.documentElement, { childList: true, characterData: true, subtree: true });
+    async function load(value) {
+      if (stopped) return false;
+      const id = extractQuizId(value);
+      if (!id) {
+        setStatus("Introduce un enlace de Quizizz/Wayground o un ID de 24 caracteres.");
+        return false;
+      }
+      const generation = ++request;
+      aborter?.abort();
+      const currentAborter = new win.AbortController();
+      aborter = currentAborter;
+      const timeout = win.setTimeout(() => currentAborter.abort(), 12e3);
+      clear();
+      questions = [];
+      activeId = id;
+      button.disabled = true;
+      setStatus("Cargando preguntas accesibles\u2026");
+      try {
+        const result = await fetchQuestions(id, win.location.origin, win.fetch.bind(win), currentAborter.signal);
+        if (stopped || generation !== request) return false;
+        questions = result;
+        render();
+        return true;
+      } catch (error) {
+        if (stopped || generation !== request) return false;
+        const message = error instanceof Error ? error.message : "Error de red al consultar el cuestionario.";
+        setStatus(error?.name === "AbortError" ? "La solicitud agot\xF3 el tiempo de espera. Puedes volver a intentarlo." : message);
+        return false;
+      } finally {
+        win.clearTimeout(timeout);
+        if (generation === request && !stopped) button.disabled = false;
+      }
+    }
+    function discover() {
+      const id = extractQuizId(win.location.href);
+      if (id && id !== activeId) {
+        input.value = win.location.href;
+        void load(input.value);
+      }
+    }
+    const interval = win.setInterval(() => {
+      discover();
+      render();
+    }, 1e3);
+    const controller = {
+      version: "2.0.0",
+      load,
+      status: () => status.textContent ?? "",
+      stop() {
+        if (stopped) return;
+        stopped = true;
+        request++;
+        aborter?.abort();
+        observer.disconnect();
+        win.clearInterval(interval);
+        clear();
+        host.remove();
+        style.remove();
+        if (win.quizizzCheat === controller) delete win.quizizzCheat;
+      }
+    };
+    win.quizizzCheat = controller;
+    shadow.querySelector("#stop").addEventListener("click", () => controller.stop());
+    shadow.querySelector("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      void load(input.value);
+    });
+    setStatus("Pega el enlace del cuestionario p\xFAblico para comenzar.");
+    if (!isSupportedHost(win.location.hostname) || win.location.protocol !== "https:")
+      setStatus("Abre este script dentro de Quizizz o Wayground.");
+    else discover();
+    return controller;
+  }
+  if (typeof window !== "undefined" && typeof document !== "undefined") start();
+})();
