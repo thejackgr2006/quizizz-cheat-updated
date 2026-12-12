@@ -1,7 +1,7 @@
 {
-  "name": "quizizz-cheat",
-  "version": "2.0.0",
-  "description": "Answer highlighting for public Quizizz / Wayground practice quizzes",
+  "name": "practice-lens",
+  "version": "2.1.0",
+  "description": "A Tampermonkey userscript for reviewing public Wayground (formerly Quizizz) practice quizzes",
   "type": "module",
   "main": "src/index.ts",
   "private": true,
@@ -16,7 +16,9 @@
     "type": "git",
     "url": "git+https://github.com/thejackgr2006/quizizz-cheat-updated.git"
   },
-  "author": "gbaranski",
+  "author": "gbaranski and contributors",
+  "contributors": ["thejackgr2006"],
+  "keywords": ["wayground", "quizizz", "userscript", "tampermonkey", "quiz-practice"],
   "license": "GPL-3.0-or-later",
   "engines": { "node": ">=24" },
   "bugs": {
