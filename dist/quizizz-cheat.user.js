@@ -1,9 +1,11 @@
 // ==UserScript==
-// @name         Quizizz / Wayground public quiz helper
+// @name         Practice Lens for Wayground
+// @name:es      Practice Lens para Wayground
 // @namespace    https://github.com/thejackgr2006/quizizz-cheat-updated
-// @version      2.0.0
-// @description  Highlight accessible MCQ/MSQ answers in public practice quizzes.
-// @author       gbaranski and contributors
+// @version      2.1.0
+// @description  Review public Wayground (formerly Quizizz) practice quizzes with answer highlighting.
+// @description:es Resalta las respuestas disponibles en cuestionarios públicos de práctica de Wayground (antes Quizizz).
+// @author       thejackgr2006, gbaranski and contributors
 // @license      GPL-3.0-or-later
 // @match        https://wayground.com/*
 // @match        https://*.wayground.com/*
@@ -12,9 +14,64 @@
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
-/*! Quizizz-cheat 2.0.0 | gbaranski and contributors | GPL-3.0-or-later | See LICENSE */
+/*! Practice Lens 2.1.0 | Based on Quizizz-cheat by gbaranski and contributors | GPL-3.0-or-later | See LICENSE */
 "use strict";
 (() => {
+  // src/messages.ts
+  function browserLocale(language) {
+    return language.toLowerCase().split(/[-_]/)[0] === "es" ? "es" : "en";
+  }
+  var messages = {
+    en: {
+      stop: "Close Practice Lens",
+      input: "Public quiz link or ID",
+      load: "Load quiz",
+      hint: "Supports public single-choice and multiple-select practice questions.",
+      ready: "Paste a public quiz link to get started.",
+      invalidInput: "Enter a Quizizz or Wayground link, or a 24-character quiz ID.",
+      invalidId: "Invalid quiz ID.",
+      wrongSite: "Open Practice Lens on Wayground or Quizizz.",
+      loading: "Loading quiz\u2026",
+      waiting: "Quiz loaded. Waiting for a supported question\u2026",
+      ambiguous: "The choices on this screen could not be matched reliably.",
+      unsupported: "This question has no supported answers.",
+      highlighted: (count) => count === 1 ? "1 answer highlighted." : `${count} answers highlighted.`,
+      permission: "This quiz is unavailable. It may require permission or sign-in.",
+      notFound: "Quiz not found.",
+      rateLimited: "Too many requests. Wait before trying again.",
+      http: (status) => `The quiz service returned HTTP ${status}.`,
+      invalidJson: "The quiz service did not return valid JSON.",
+      noQuestions: "The quiz service returned no accessible questions.",
+      noAnswers: "This quiz does not provide supported MCQ or MSQ answers.",
+      network: "Could not reach the quiz service. Try again.",
+      timeout: "The request timed out. Try again."
+    },
+    es: {
+      stop: "Cerrar Practice Lens",
+      input: "Enlace o ID del cuestionario p\xFAblico",
+      load: "Cargar cuestionario",
+      hint: "Admite preguntas p\xFAblicas de opci\xF3n \xFAnica y selecci\xF3n m\xFAltiple.",
+      ready: "Pega el enlace de un cuestionario p\xFAblico para empezar.",
+      invalidInput: "Introduce un enlace de Quizizz o Wayground, o un ID de 24 caracteres.",
+      invalidId: "ID de cuestionario inv\xE1lido.",
+      wrongSite: "Abre Practice Lens en Wayground o Quizizz.",
+      loading: "Cargando cuestionario\u2026",
+      waiting: "Cuestionario cargado. Esperando una pregunta compatible\u2026",
+      ambiguous: "No se pudieron identificar con seguridad las opciones de esta pantalla.",
+      unsupported: "Esta pregunta no proporciona respuestas compatibles.",
+      highlighted: (count) => count === 1 ? "1 respuesta resaltada." : `${count} respuestas resaltadas.`,
+      permission: "El cuestionario no est\xE1 disponible. Puede requerir permiso o iniciar sesi\xF3n.",
+      notFound: "Cuestionario no encontrado.",
+      rateLimited: "Demasiadas solicitudes. Espera antes de reintentar.",
+      http: (status) => `La API devolvi\xF3 HTTP ${status}.`,
+      invalidJson: "La API no devolvi\xF3 JSON v\xE1lido.",
+      noQuestions: "La API no proporcion\xF3 preguntas accesibles.",
+      noAnswers: "Este cuestionario no proporciona respuestas MCQ o MSQ compatibles.",
+      network: "No se pudo contactar con el servicio. Int\xE9ntalo de nuevo.",
+      timeout: "La solicitud agot\xF3 el tiempo de espera. Int\xE9ntalo de nuevo."
+    }
+  };
+
   // src/core.ts
   var ID = /^[a-f\d]{24}$/i;
   var isSupportedHost = (host) => /^(?:[a-z\d-]+\.)*(?:quizizz|wayground)\.com$/i.test(host);
@@ -154,11 +211,12 @@
     }
     return [...new Set(correct)];
   }
-  async function fetchQuestions(quizId, origin, fetcher, signal) {
-    if (!ID.test(quizId)) throw new Error("ID de cuestionario inv\xE1lido.");
+  async function fetchQuestions(quizId, origin, fetcher, signal, locale = "es") {
+    const copy = messages[locale];
+    if (!ID.test(quizId)) throw new Error(copy.invalidId);
     const url = new URL(origin);
     if (url.protocol !== "https:" || !isSupportedHost(url.hostname))
-      throw new Error("Abre el script en Quizizz o Wayground.");
+      throw new Error(copy.wrongSite);
     const response = await fetcher(`${url.origin}/_api/main/quiz/${quizId}`, {
       credentials: "same-origin",
       signal,
@@ -166,21 +224,21 @@
     });
     if (!response.ok) {
       if ([401, 403].includes(response.status))
-        throw new Error("El cuestionario requiere permiso o iniciar sesi\xF3n; no se puede leer.");
-      if (response.status === 404) throw new Error("Cuestionario no encontrado.");
-      if (response.status === 429) throw new Error("Demasiadas solicitudes. Espera antes de reintentar.");
-      throw new Error(`La API devolvi\xF3 HTTP ${response.status}.`);
+        throw new Error(copy.permission);
+      if (response.status === 404) throw new Error(copy.notFound);
+      if (response.status === 429) throw new Error(copy.rateLimited);
+      throw new Error(copy.http(response.status));
     }
     let payload;
     try {
       payload = await response.json();
     } catch {
-      throw new Error("La API no devolvi\xF3 JSON v\xE1lido.");
+      throw new Error(copy.invalidJson);
     }
     const questions = extractQuestions(payload);
-    if (!questions.length) throw new Error("La API no proporcion\xF3 preguntas accesibles.");
+    if (!questions.length) throw new Error(copy.noQuestions);
     if (!questions.some((q) => answerIndices(q).length))
-      throw new Error("Este cuestionario no expone respuestas MCQ/MSQ compatibles.");
+      throw new Error(copy.noAnswers);
     return questions;
   }
 
@@ -188,25 +246,29 @@
   function start(win = window) {
     win.quizizzCheat?.stop();
     const doc = win.document;
+    const locale = browserLocale(win.navigator.language);
+    const copy = messages[locale];
     const host = doc.createElement("div");
     host.id = "quizizz-cheat-panel";
-    host.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:2147483647;max-width:340px";
+    host.lang = locale;
+    host.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:2147483647;max-width:min(340px,calc(100vw - 24px))";
     const shadow = host.attachShadow({ mode: "open" });
     for (const name of ["keydown", "keyup", "keypress", "click"])
       host.addEventListener(name, (event) => event.stopPropagation());
     shadow.innerHTML = `<style>
-    :host{font:13px/1.4 system-ui,sans-serif;color:#f4f5fa;color-scheme:dark}
-    section{background:#171b28;border:1px solid #626b85;border-radius:12px;padding:12px;box-shadow:0 4px 24px #0006}
-    header{display:flex;justify-content:space-between;gap:16px;align-items:center}strong{font-size:14px}
+    :host{font:13px/1.45 system-ui,sans-serif;color:#f4f5fa;color-scheme:dark}
+    section{background:#171b28;border:1px solid #626b85;border-top:3px solid #76e4ad;border-radius:12px;padding:12px;box-shadow:0 4px 24px #0006}
+    header{display:flex;justify-content:space-between;gap:16px;align-items:center}strong{font-size:15px}
     p{margin:8px 0}input{box-sizing:border-box;width:100%;padding:8px;background:#242a3b;color:#fff;border:1px solid #69738d;border-radius:6px}
-    button{cursor:pointer;background:#4654bb;color:white;border:0;border-radius:6px;padding:7px 12px;margin-top:8px}
-    #stop{background:transparent;margin:0;font-size:18px;padding:0 4px}small{display:block;margin-top:8px;color:#c3cbdf}
-  </style><section aria-label="Quizizz / Wayground helper">
-    <header><strong>Quizizz / Wayground \xB7 2.0</strong><button id="stop" title="Detener" aria-label="Detener">\xD7</button></header>
+    button{cursor:pointer;background:#a0efbf;color:#12291d;font-weight:600;border:0;border-radius:6px;padding:7px 12px;margin-top:8px}
+    button:disabled{cursor:wait;opacity:.7}
+    #stop{background:transparent;color:#f4f5fa;margin:0;font-size:18px;padding:0 4px}small{display:block;margin-top:8px;color:#c3cbdf}
+  </style><section aria-label="Practice Lens">
+    <header><strong>Practice Lens</strong><button id="stop" title="${copy.stop}" aria-label="${copy.stop}">\xD7</button></header>
     <p id="status" role="status" aria-live="polite"></p>
-    <form><input aria-label="Enlace o ID del cuestionario" placeholder="Enlace p\xFAblico o ID del cuestionario" autocomplete="off" spellcheck="false" />
-    <button type="submit">Cargar cuestionario</button></form>
-    <small>Preguntas de opci\xF3n \xFAnica y m\xFAltiple de cuestionarios accesibles.</small>
+    <form><input aria-label="${copy.input}" placeholder="${copy.input}" autocomplete="off" spellcheck="false" />
+    <button type="submit">${copy.load}</button></form>
+    <small>${copy.hint}</small>
   </section>`;
     (doc.body ?? doc.documentElement).append(host);
     const status = shadow.querySelector("#status");
@@ -235,13 +297,13 @@
       const question = currentQuestion(doc, questions);
       if (!question) {
         clear();
-        setStatus("Cuestionario cargado. Esperando una pregunta compatible\u2026");
+        setStatus(copy.waiting);
         return;
       }
       const matches = matchingOptions(doc, question);
       if (!matches.length) {
         clear();
-        setStatus(answerIndices(question).length ? "No se pueden identificar las opciones con seguridad en esta pantalla." : "Esta pregunta no proporciona respuestas compatibles.");
+        setStatus(answerIndices(question).length ? copy.ambiguous : copy.unsupported);
         return;
       }
       if (matches.length !== highlights.length || matches.some((el) => !highlights.includes(el))) {
@@ -252,7 +314,7 @@
         if (element.getAttribute("data-quizizz-cheat-correct") !== "true")
           element.setAttribute("data-quizizz-cheat-correct", "true");
       }
-      setStatus(`${matches.length} respuesta${matches.length === 1 ? "" : "s"} resaltada${matches.length === 1 ? "" : "s"} en verde.`);
+      setStatus(copy.highlighted(matches.length));
     }
     const observer = new win.MutationObserver(() => {
       if (pending || stopped) return;
@@ -270,7 +332,7 @@
       if (stopped) return false;
       const id = extractQuizId(value);
       if (!id) {
-        setStatus("Introduce un enlace de Quizizz/Wayground o un ID de 24 caracteres.");
+        setStatus(copy.invalidInput);
         return false;
       }
       const generation = ++request;
@@ -282,17 +344,18 @@
       questions = [];
       activeId = id;
       button.disabled = true;
-      setStatus("Cargando preguntas accesibles\u2026");
+      setStatus(copy.loading);
       try {
-        const result = await fetchQuestions(id, win.location.origin, win.fetch.bind(win), currentAborter.signal);
+        const result = await fetchQuestions(id, win.location.origin, win.fetch.bind(win), currentAborter.signal, locale);
         if (stopped || generation !== request) return false;
         questions = result;
         render();
         return true;
       } catch (error) {
         if (stopped || generation !== request) return false;
-        const message = error instanceof Error ? error.message : "Error de red al consultar el cuestionario.";
-        setStatus(error?.name === "AbortError" ? "La solicitud agot\xF3 el tiempo de espera. Puedes volver a intentarlo." : message);
+        if (currentAborter.signal.aborted) setStatus(copy.timeout);
+        else if (error instanceof Error && !(error instanceof TypeError)) setStatus(error.message);
+        else setStatus(copy.network);
         return false;
       } finally {
         win.clearTimeout(timeout);
@@ -311,7 +374,7 @@
       render();
     }, 1e3);
     const controller = {
-      version: "2.0.0",
+      version: "2.1.0",
       load,
       status: () => status.textContent ?? "",
       stop() {
@@ -333,9 +396,9 @@
       event.preventDefault();
       void load(input.value);
     });
-    setStatus("Pega el enlace del cuestionario p\xFAblico para comenzar.");
+    setStatus(copy.ready);
     if (!isSupportedHost(win.location.hostname) || win.location.protocol !== "https:")
-      setStatus("Abre este script dentro de Quizizz o Wayground.");
+      setStatus(copy.wrongSite);
     else discover();
     return controller;
   }
