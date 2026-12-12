@@ -1,36 +1,43 @@
 /*
- * Quizizz-cheat, derived from work by gbaranski.
+ * Practice Lens, derived from Quizizz-cheat by gbaranski.
  * Copyright (C) gbaranski and contributors. GPL-3.0-or-later; see LICENSE.
  * Source: https://github.com/thejackgr2006/quizizz-cheat-updated
  */
 import { answerIndices, currentQuestion, extractQuizId, fetchQuestions,
   isSupportedHost, matchingOptions } from "./core.ts";
+import { browserLocale, messages } from "./messages.ts";
 import type { Controller, QuizQuestion } from "./types.ts";
+
+declare const PRACTICE_LENS_VERSION: string;
 
 export function start(win: Window & typeof globalThis = window): Controller {
   win.quizizzCheat?.stop();
   const doc = win.document;
+  const locale = browserLocale(win.navigator.language);
+  const copy = messages[locale];
   const host = doc.createElement("div");
   host.id = "quizizz-cheat-panel";
-  host.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:2147483647;max-width:340px";
+  host.lang = locale;
+  host.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:2147483647;max-width:min(340px,calc(100vw - 24px))";
   const shadow = host.attachShadow({ mode: "open" });
   // The game listens for number keys globally. Shadow DOM retargets input events
   // to the host, so prevent typing a quiz URL from accidentally submitting answers.
   for (const name of ["keydown", "keyup", "keypress", "click"])
     host.addEventListener(name, event => event.stopPropagation());
   shadow.innerHTML = `<style>
-    :host{font:13px/1.4 system-ui,sans-serif;color:#f4f5fa;color-scheme:dark}
-    section{background:#171b28;border:1px solid #626b85;border-radius:12px;padding:12px;box-shadow:0 4px 24px #0006}
-    header{display:flex;justify-content:space-between;gap:16px;align-items:center}strong{font-size:14px}
+    :host{font:13px/1.45 system-ui,sans-serif;color:#f4f5fa;color-scheme:dark}
+    section{background:#171b28;border:1px solid #626b85;border-top:3px solid #76e4ad;border-radius:12px;padding:12px;box-shadow:0 4px 24px #0006}
+    header{display:flex;justify-content:space-between;gap:16px;align-items:center}strong{font-size:15px}
     p{margin:8px 0}input{box-sizing:border-box;width:100%;padding:8px;background:#242a3b;color:#fff;border:1px solid #69738d;border-radius:6px}
-    button{cursor:pointer;background:#4654bb;color:white;border:0;border-radius:6px;padding:7px 12px;margin-top:8px}
-    #stop{background:transparent;margin:0;font-size:18px;padding:0 4px}small{display:block;margin-top:8px;color:#c3cbdf}
-  </style><section aria-label="Quizizz / Wayground helper">
-    <header><strong>Quizizz / Wayground · 2.0</strong><button id="stop" title="Detener" aria-label="Detener">×</button></header>
+    button{cursor:pointer;background:#a0efbf;color:#12291d;font-weight:600;border:0;border-radius:6px;padding:7px 12px;margin-top:8px}
+    button:disabled{cursor:wait;opacity:.7}
+    #stop{background:transparent;color:#f4f5fa;margin:0;font-size:18px;padding:0 4px}small{display:block;margin-top:8px;color:#c3cbdf}
+  </style><section aria-label="Practice Lens">
+    <header><strong>Practice Lens</strong><button id="stop" title="${copy.stop}" aria-label="${copy.stop}">×</button></header>
     <p id="status" role="status" aria-live="polite"></p>
-    <form><input aria-label="Enlace o ID del cuestionario" placeholder="Enlace público o ID del cuestionario" autocomplete="off" spellcheck="false" />
-    <button type="submit">Cargar cuestionario</button></form>
-    <small>Preguntas de opción única y múltiple de cuestionarios accesibles.</small>
+    <form><input aria-label="${copy.input}" placeholder="${copy.input}" autocomplete="off" spellcheck="false" />
+    <button type="submit">${copy.load}</button></form>
+    <small>${copy.hint}</small>
   </section>`;
   (doc.body ?? doc.documentElement).append(host);
   const status = shadow.querySelector<HTMLParagraphElement>("#status")!;
@@ -56,13 +63,11 @@ export function start(win: Window & typeof globalThis = window): Controller {
   function render() {
     if (stopped || !questions.length) return;
     const question = currentQuestion(doc, questions);
-    if (!question) { clear(); setStatus("Cuestionario cargado. Esperando una pregunta compatible…"); return; }
+    if (!question) { clear(); setStatus(copy.waiting); return; }
     const matches = matchingOptions(doc, question);
     if (!matches.length) {
       clear();
-      setStatus(answerIndices(question).length
-        ? "No se pueden identificar las opciones con seguridad en esta pantalla."
-        : "Esta pregunta no proporciona respuestas compatibles.");
+      setStatus(answerIndices(question).length ? copy.ambiguous : copy.unsupported);
       return;
     }
     if (matches.length !== highlights.length || matches.some(el => !highlights.includes(el))) {
@@ -72,7 +77,7 @@ export function start(win: Window & typeof globalThis = window): Controller {
       if (element.getAttribute("data-quizizz-cheat-correct") !== "true")
         element.setAttribute("data-quizizz-cheat-correct", "true");
     }
-    setStatus(`${matches.length} respuesta${matches.length === 1 ? "" : "s"} resaltada${matches.length === 1 ? "" : "s"} en verde.`);
+    setStatus(copy.highlighted(matches.length));
   }
 
   const observer = new win.MutationObserver(() => {
@@ -86,7 +91,7 @@ export function start(win: Window & typeof globalThis = window): Controller {
   async function load(value: string): Promise<boolean> {
     if (stopped) return false;
     const id = extractQuizId(value);
-    if (!id) { setStatus("Introduce un enlace de Quizizz/Wayground o un ID de 24 caracteres."); return false; }
+    if (!id) { setStatus(copy.invalidInput); return false; }
     const generation = ++request;
     aborter?.abort();
     const currentAborter = new win.AbortController();
@@ -94,19 +99,18 @@ export function start(win: Window & typeof globalThis = window): Controller {
     const timeout = win.setTimeout(() => currentAborter.abort(), 12000);
     clear(); questions = []; activeId = id;
     button.disabled = true;
-    setStatus("Cargando preguntas accesibles…");
+    setStatus(copy.loading);
     try {
-      const result = await fetchQuestions(id, win.location.origin, win.fetch.bind(win), currentAborter.signal);
+      const result = await fetchQuestions(id, win.location.origin, win.fetch.bind(win), currentAborter.signal, locale);
       if (stopped || generation !== request) return false;
       questions = result;
       render();
       return true;
     } catch (error) {
       if (stopped || generation !== request) return false;
-      const message = error instanceof Error ? error.message : "Error de red al consultar el cuestionario.";
-      setStatus((error as { name?: string })?.name === "AbortError"
-        ? "La solicitud agotó el tiempo de espera. Puedes volver a intentarlo."
-        : message);
+      if (currentAborter.signal.aborted) setStatus(copy.timeout);
+      else if (error instanceof Error && !(error instanceof TypeError)) setStatus(error.message);
+      else setStatus(copy.network);
       return false;
     } finally {
       win.clearTimeout(timeout);
@@ -121,7 +125,7 @@ export function start(win: Window & typeof globalThis = window): Controller {
 
   const interval = win.setInterval(() => { discover(); render(); }, 1000);
   const controller: Controller = {
-    version: "2.0.0", load,
+    version: PRACTICE_LENS_VERSION, load,
     status: () => status.textContent ?? "",
     stop() {
       if (stopped) return;
@@ -135,9 +139,9 @@ export function start(win: Window & typeof globalThis = window): Controller {
   shadow.querySelector("form")!.addEventListener("submit", event => {
     event.preventDefault(); void load(input.value);
   });
-  setStatus("Pega el enlace del cuestionario público para comenzar.");
+  setStatus(copy.ready);
   if (!isSupportedHost(win.location.hostname) || win.location.protocol !== "https:")
-    setStatus("Abre este script dentro de Quizizz o Wayground.");
+    setStatus(copy.wrongSite);
   else discover();
   return controller;
 }
