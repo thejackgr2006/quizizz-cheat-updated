@@ -2,18 +2,21 @@ import { build } from 'esbuild';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-const banner = `/*! Quizizz-cheat ${version} | gbaranski and contributors | GPL-3.0-or-later | See LICENSE */`;
+const banner = `/*! Practice Lens ${version} | Based on Quizizz-cheat by gbaranski and contributors | GPL-3.0-or-later | See LICENSE */`;
 const result = await build({
   entryPoints: ['src/index.ts'], bundle: true, write: false, format: 'iife',
   target: ['es2022'], minify: false, legalComments: 'inline', banner: { js: banner },
+  define: { PRACTICE_LENS_VERSION: JSON.stringify(version) },
 });
 const bundle = result.outputFiles[0].text;
 const metadata = `// ==UserScript==
-// @name         Quizizz / Wayground public quiz helper
+// @name         Practice Lens for Wayground
+// @name:es      Practice Lens para Wayground
 // @namespace    https://github.com/thejackgr2006/quizizz-cheat-updated
 // @version      ${version}
-// @description  Highlight accessible MCQ/MSQ answers in public practice quizzes.
-// @author       gbaranski and contributors
+// @description  Review public Wayground (formerly Quizizz) practice quizzes with answer highlighting.
+// @description:es Resalta las respuestas disponibles en cuestionarios públicos de práctica de Wayground (antes Quizizz).
+// @author       thejackgr2006, gbaranski and contributors
 // @license      GPL-3.0-or-later
 // @match        https://wayground.com/*
 // @match        https://*.wayground.com/*

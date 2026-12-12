@@ -1,95 +1,49 @@
-# Quizizz / Wayground helper — v2
+<h1><img src="docs/practice-lens-cover.png" width="900" alt="Practice Lens"></h1>
 
-Actualización comunitaria de [gbaranski/quizizz-cheat](https://github.com/gbaranski/quizizz-cheat).
-Resalta en verde las respuestas de opción única (MCQ) y múltiple (MSQ) que un
-cuestionario accesible proporciona. Compatible con los dominios Quizizz y Wayground.
+**Review public Wayground (formerly Quizizz) practice quizzes with Practice Lens, a Tampermonkey userscript that highlights available answers.**
 
-## Instalación y uso
+**English** · [Español](README.es.md)
 
-### Tampermonkey
+[![GitHub Actions](https://github.com/thejackgr2006/quizizz-cheat-updated/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/thejackgr2006/quizizz-cheat-updated/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/thejackgr2006/quizizz-cheat-updated)](https://github.com/thejackgr2006/quizizz-cheat-updated/releases/latest)
+[![GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-256347)](LICENSE)
 
-1. Instala [Tampermonkey](https://www.tampermonkey.net/) desde su tienda oficial.
-2. Crea un userscript y copia el contenido completo de
-   [`dist/quizizz-cheat.user.js`](dist/quizizz-cheat.user.js), usando **Raw** para copiarlo.
-   Guarda el script. No necesita jQuery ni descargar código adicional al ejecutarse.
-3. Abre el enlace de un cuestionario público de Wayground, antes de empezar la práctica.
-   Aparecerá un panel abajo a la derecha y el cuestionario se cargará automáticamente.
-4. Empieza la práctica. La respuesta disponible se resalta con un borde verde.
+## Quick start
 
-Si ya estás dentro de una partida, pega el enlace original del cuestionario (o su
-ID de 24 caracteres) en el panel y pulsa **Cargar cuestionario**. Un código de sala
-no es un ID de cuestionario. Cierra el panel con **×** para detenerlo y quitar el resaltado.
+1. Install [Tampermonkey](https://www.tampermonkey.net/) using your browser’s official extension store.
+2. Open the [latest release](https://github.com/thejackgr2006/quizizz-cheat-updated/releases/latest) and download `quizizz-cheat.user.js`. In the Tampermonkey dashboard, create a new script, replace the sample code with the downloaded file’s contents, and save.
+3. Open a [public quiz for individual practice](https://wayground.com/join/quiz/5dd7238a077ddb001b22d6bc/start?studentShare=true) and start it. Look for the **Practice Lens** panel in the lower right. Available answers are outlined in green.
 
-### Consola, sin extensión
+If you open the script after starting a session, paste the original quiz link or its 24-character ID into the panel and select **Load quiz**. Choose **×** to close the panel and clear its highlights.
 
-Abre [`dist/bundle.js`](dist/bundle.js), pulsa **Raw** y copia el archivo completo
-en la consola de la pestaña de tu práctica de Wayground/Quizizz. Después usa el panel.
-También puedes cargar el bundle publicado:
+The panel uses Spanish in Spanish browsers and English in other browsers. If you installed an earlier version, replace the code in that Tampermonkey entry or remove the old entry before installing this one to avoid running both.
 
-```js
-fetch('https://raw.githubusercontent.com/thejackgr2006/quizizz-cheat-updated/master/dist/bundle.js')
-  .then(response => {
-    if (!response.ok) throw new Error(`No se pudo cargar el script: HTTP ${response.status}`);
-    return response.text();
-  })
-  .then(source => (0, eval)(source))
-  .catch(error => console.error(error.message));
-```
+> If the panel doesn’t appear in a Chromium browser, check Tampermonkey’s [Allow User Scripts setup guide](https://www.tampermonkey.net/faq.php?locale=en&q=Q209) and reload the quiz.
 
-Algunas políticas del navegador o del sitio impiden la carga remota de scripts.
-En ese caso utiliza el userscript o copia el bundle completo.
+## Compatibility
 
-Práctica pública utilizada para la comprobación de la API:
-[KONSEP WILAYAH DAN TATA RUANG — 25 preguntas](https://wayground.com/join/quiz/5dd7238a077ddb001b22d6bc/start?studentShare=true).
+| Scenario | Support |
+| --- | --- |
+| Public, individual practice with single-choice questions | Verified on Wayground |
+| Multiple-select questions and supported image choices | Covered by automated tests |
+| Private quizzes, classroom sessions, and Test mode | Outside the supported scope |
+| Open responses, polls, drag and drop, and image-only prompts | Unsupported |
 
-## Qué cambió
+Practice Lens relies on the answers Wayground makes available for the quiz. A room code cannot substitute for the quiz link. The panel reports unavailable or ambiguous questions without marking a choice. See the [validation log and practice screenshot](docs/VALIDATION.md) for the tested setup.
 
-- Se reemplazó la API antigua de salas por `GET /_api/main/quiz/{quizId}` en el dominio actual.
-- Se eliminó la dependencia de `__vue__`, `$store` y rutas internas de Vue.
-- Se identifica la pregunta por su contenido y las opciones por su texto, imagen o ID,
-  para soportar el orden aleatorio de las respuestas y los atajos del teclado.
-- Se maneja la navegación de la aplicación, la ejecución repetida y la limpieza al cerrar.
-- Los errores HTTP, permisos insuficientes, datos incompletos y fallos de red aparecen
-  en el panel; se puede reintentar sin recargar la página.
-- Se reemplazaron Webpack y la ofuscación por un build legible con esbuild.
-- Se añadió verificación de TypeScript, pruebas automatizadas y GitHub Actions.
+## Development
 
-## Alcance y límites
-
-Se necesita el enlace del cuestionario y que su API permita leer preguntas y respuestas.
-Los cuestionarios privados o que oculten las respuestas pueden no funcionar. Esta versión
-no recupera respuestas que el servidor no entrega ni obtiene el cuestionario a partir
-de un código de sala. No utiliza el método antiguo de responder por otros participantes.
-
-El resaltado admite preguntas MCQ/MSQ con enunciado de texto y opciones de texto o imagen.
-No interpreta preguntas abiertas, encuestas, arrastrar y soltar ni enunciados formados
-solo por imágenes. Si encuentra opciones o preguntas ambiguas, no las marca.
-Los modos de clase en vivo y Test no se consideran verificados por las pruebas de práctica.
-
-La API interna y la interfaz de Wayground pueden cambiar. El estado comprobado y sus
-límites se registran en [`docs/VALIDATION.md`](docs/VALIDATION.md).
-
-## Desarrollo
-
-Requiere Node.js 24 o superior y npm.
+Use Node.js 24 or newer and npm.
 
 ```sh
 npm ci
 npm run check
-npm run test:live
 ```
 
-`check` comprueba tipos, genera los archivos distribuibles y ejecuta las pruebas de
-lógica y del bundle dentro de un DOM simulado. `test:live` consulta un cuestionario
-público real; requiere conexión y comprueba la API, no una partida de clase en vivo.
+The checks type-check TypeScript, build the userscript, and test quiz matching and the panel. To check the current public quiz service separately, run `npm run test:live`.
 
-`npm run build` genera `dist/bundle.js`, `dist/quizizz-cheat.user.js` y
-`scripts/tampermonkey-alternative-method.js`. Los dos userscripts son equivalentes.
-Consulta [`CONTRIBUTING.md`](CONTRIBUTING.md) para contribuir o reportar un fallo.
+[Contributing guide](CONTRIBUTING.md) · [Report a bug or suggest a change](https://github.com/thejackgr2006/quizizz-cheat-updated/issues/new/choose) · [Changelog](CHANGELOG.md)
 
-## Créditos y licencia
+## Maintainer and credits
 
-Basado en el trabajo de **gbaranski** y los colaboradores del proyecto original.
-Se conservan su historial y el archivo [`LICENSE`](LICENSE): GPL-3.0, con la opción
-de versiones posteriores indicada por las cabeceras originales. La declaración
-anterior de `ISC` en `package.json` se corrigió para coincidir con esas cabeceras.
+**Practice Lens** is maintained by [@thejackgr2006](https://github.com/thejackgr2006). It builds on [Quizizz-cheat by gbaranski and contributors](https://github.com/gbaranski/quizizz-cheat), with the original notices and Git history preserved. The project is licensed under [GPL-3.0-or-later](LICENSE) and is independent of Wayground.

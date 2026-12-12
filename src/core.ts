@@ -1,5 +1,6 @@
 // Derived from gbaranski/quizizz-cheat. GPL-3.0-or-later; see LICENSE.
 import type { QuizContent, QuizQuestion } from "./types.ts";
+import { messages, type Locale } from "./messages.ts";
 
 const ID = /^[a-f\d]{24}$/i;
 export const isSupportedHost = (host: string): boolean =>
@@ -152,28 +153,29 @@ export function matchingOptions(doc: Document, question: QuizQuestion): HTMLElem
 }
 
 export async function fetchQuestions(
-  quizId: string, origin: string, fetcher: typeof fetch, signal?: AbortSignal,
+  quizId: string, origin: string, fetcher: typeof fetch, signal?: AbortSignal, locale: Locale = "es",
 ): Promise<QuizQuestion[]> {
-  if (!ID.test(quizId)) throw new Error("ID de cuestionario inválido.");
+  const copy = messages[locale];
+  if (!ID.test(quizId)) throw new Error(copy.invalidId);
   const url = new URL(origin);
   if (url.protocol !== "https:" || !isSupportedHost(url.hostname))
-    throw new Error("Abre el script en Quizizz o Wayground.");
+    throw new Error(copy.wrongSite);
   const response = await fetcher(`${url.origin}/_api/main/quiz/${quizId}`, {
     credentials: "same-origin", signal, headers: { Accept: "application/json" },
   });
   if (!response.ok) {
     if ([401, 403].includes(response.status))
-      throw new Error("El cuestionario requiere permiso o iniciar sesión; no se puede leer.");
-    if (response.status === 404) throw new Error("Cuestionario no encontrado.");
-    if (response.status === 429) throw new Error("Demasiadas solicitudes. Espera antes de reintentar.");
-    throw new Error(`La API devolvió HTTP ${response.status}.`);
+      throw new Error(copy.permission);
+    if (response.status === 404) throw new Error(copy.notFound);
+    if (response.status === 429) throw new Error(copy.rateLimited);
+    throw new Error(copy.http(response.status));
   }
   let payload: unknown;
   try { payload = await response.json(); }
-  catch { throw new Error("La API no devolvió JSON válido."); }
+  catch { throw new Error(copy.invalidJson); }
   const questions = extractQuestions(payload);
-  if (!questions.length) throw new Error("La API no proporcionó preguntas accesibles.");
+  if (!questions.length) throw new Error(copy.noQuestions);
   if (!questions.some(q => answerIndices(q).length))
-    throw new Error("Este cuestionario no expone respuestas MCQ/MSQ compatibles.");
+    throw new Error(copy.noAnswers);
   return questions;
 }
